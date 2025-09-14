@@ -1,0 +1,69 @@
+/**/
+
+//main??????l?
+
+/**/
+
+
+#ifndef TINYOS_H
+#define TINYOS_H
+
+/******** head file ********/
+#include <stdint.h>
+#include "tLib.h"
+#include "tConfig.h"
+#include "tEvent.h"
+#include "tTask.h"
+#include "tSem.h"
+#include "tMbox.h"
+#include "tMemBlock.h"
+
+typedef enum _tError
+{
+	tErrorNoError = 0,
+	tErrorTimeout,
+	tErrorResourceUnavaliable,
+	tErrorDel,
+	tErrorResourceFull,
+}tError;
+
+
+
+
+extern tTask * currentTask;
+extern tTask * nextTask;
+
+/********??????********/
+
+void tTaskSchedInit (void);
+
+void tTaskSchedDisable (void);
+void tTaskSchedEnable (void);
+uint32_t tTaskEnterCritical (void);
+void tTaskExitCritical (uint32_t status);
+
+
+void tTaskRunFirst(void);
+void tTaskSwitch(void);
+
+void tTaskSchedRemove (tTask * task);
+
+void tTaskSchedRdy (tTask * task);
+void tTaskSchedUnRdy (tTask * task);
+
+void tTimeTaskWait (tTask * task, uint32_t ticks);
+void tTimeTaskWakeUp (tTask * task);
+void tTimeTaskRemove (tTask * task);
+
+void tTaskSystemTickHandler (void);
+void tTaskDelay (uint32_t delay);
+
+
+
+void tSetSysTickPeriod (uint32_t ms);
+void tTaskSched (void);
+void tInitApp (void);
+uint8_t tTaskIsRequestedDeleted (void);
+void tTaskDeleteSelf (void);
+
+#endif
